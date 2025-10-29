@@ -1,23 +1,21 @@
-import '../models/task_model.dart';
+import 'package:smart_task_manager/features/tasks/data/models/task_model.dart';
 
 class TasksLocalDataSource {
   final List<TaskModel> _tasks = [
-    TaskModel(
-      id: 1,
+    const TaskModel(
       title: 'Buy groceries',
       description: 'Milk, eggs, bread, and fruits',
-      completed: false,
+      id: 1,
     ),
-    TaskModel(
-      id: 2,
+    const TaskModel(
       title: 'Finish project report',
       description: 'Complete the analysis section and conclusions',
-      completed: false,
+      id: 2,
     ),
-    TaskModel(
-      id: 3,
+    const TaskModel(
       title: 'Call mom',
       description: 'Wish her a happy birthday',
+      id: 3,
       completed: true,
     ),
   ];

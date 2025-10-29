@@ -1,10 +1,10 @@
-import '../entities/task.dart';
-import '../repositories/tasks_repository.dart';
+import 'package:smart_task_manager/features/tasks/domain/entities/task.dart';
+import 'package:smart_task_manager/features/tasks/domain/repositories/tasks_repository.dart';
 
 class GetTaskDetails {
-  final TasksRepository repository;
-
   GetTaskDetails(this.repository);
+
+  final TasksRepository repository;
 
   Future<Task> call(int taskId) {
     return repository.getTaskDetails(taskId);

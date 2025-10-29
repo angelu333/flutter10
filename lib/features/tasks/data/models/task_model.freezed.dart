@@ -21,10 +21,9 @@ TaskModel _$TaskModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$TaskModel {
-  int? get id => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
-  @JsonKey(name: 'body')
   String get description => throw _privateConstructorUsedError;
+  int? get id => throw _privateConstructorUsedError;
   bool get completed => throw _privateConstructorUsedError;
 
   /// Serializes this TaskModel to a JSON map.
@@ -42,12 +41,7 @@ abstract class $TaskModelCopyWith<$Res> {
   factory $TaskModelCopyWith(TaskModel value, $Res Function(TaskModel) then) =
       _$TaskModelCopyWithImpl<$Res, TaskModel>;
   @useResult
-  $Res call({
-    int? id,
-    String title,
-    @JsonKey(name: 'body') String description,
-    bool completed,
-  });
+  $Res call({String title, String description, int? id, bool completed});
 }
 
 /// @nodoc
@@ -65,17 +59,13 @@ class _$TaskModelCopyWithImpl<$Res, $Val extends TaskModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
     Object? title = null,
     Object? description = null,
+    Object? id = freezed,
     Object? completed = null,
   }) {
     return _then(
       _value.copyWith(
-            id: freezed == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int?,
             title: null == title
                 ? _value.title
                 : title // ignore: cast_nullable_to_non_nullable
@@ -84,6 +74,10 @@ class _$TaskModelCopyWithImpl<$Res, $Val extends TaskModel>
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
                       as String,
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int?,
             completed: null == completed
                 ? _value.completed
                 : completed // ignore: cast_nullable_to_non_nullable
@@ -103,12 +97,7 @@ abstract class _$$TaskModelImplCopyWith<$Res>
   ) = __$$TaskModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int? id,
-    String title,
-    @JsonKey(name: 'body') String description,
-    bool completed,
-  });
+  $Res call({String title, String description, int? id, bool completed});
 }
 
 /// @nodoc
@@ -125,17 +114,13 @@ class __$$TaskModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
     Object? title = null,
     Object? description = null,
+    Object? id = freezed,
     Object? completed = null,
   }) {
     return _then(
       _$TaskModelImpl(
-        id: freezed == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int?,
         title: null == title
             ? _value.title
             : title // ignore: cast_nullable_to_non_nullable
@@ -144,6 +129,10 @@ class __$$TaskModelImplCopyWithImpl<$Res>
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
                   as String,
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int?,
         completed: null == completed
             ? _value.completed
             : completed // ignore: cast_nullable_to_non_nullable
@@ -157,9 +146,9 @@ class __$$TaskModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TaskModelImpl implements _TaskModel {
   const _$TaskModelImpl({
-    this.id,
     required this.title,
-    @JsonKey(name: 'body') required this.description,
+    required this.description,
+    this.id,
     this.completed = false,
   });
 
@@ -167,19 +156,18 @@ class _$TaskModelImpl implements _TaskModel {
       _$$TaskModelImplFromJson(json);
 
   @override
-  final int? id;
-  @override
   final String title;
   @override
-  @JsonKey(name: 'body')
   final String description;
+  @override
+  final int? id;
   @override
   @JsonKey()
   final bool completed;
 
   @override
   String toString() {
-    return 'TaskModel(id: $id, title: $title, description: $description, completed: $completed)';
+    return 'TaskModel(title: $title, description: $description, id: $id, completed: $completed)';
   }
 
   @override
@@ -187,10 +175,10 @@ class _$TaskModelImpl implements _TaskModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TaskModelImpl &&
-            (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
             (identical(other.description, description) ||
                 other.description == description) &&
+            (identical(other.id, id) || other.id == id) &&
             (identical(other.completed, completed) ||
                 other.completed == completed));
   }
@@ -198,7 +186,7 @@ class _$TaskModelImpl implements _TaskModel {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, title, description, completed);
+      Object.hash(runtimeType, title, description, id, completed);
 
   /// Create a copy of TaskModel
   /// with the given fields replaced by the non-null parameter values.
@@ -216,9 +204,9 @@ class _$TaskModelImpl implements _TaskModel {
 
 abstract class _TaskModel implements TaskModel {
   const factory _TaskModel({
-    final int? id,
     required final String title,
-    @JsonKey(name: 'body') required final String description,
+    required final String description,
+    final int? id,
     final bool completed,
   }) = _$TaskModelImpl;
 
@@ -226,12 +214,11 @@ abstract class _TaskModel implements TaskModel {
       _$TaskModelImpl.fromJson;
 
   @override
-  int? get id;
-  @override
   String get title;
   @override
-  @JsonKey(name: 'body')
   String get description;
+  @override
+  int? get id;
   @override
   bool get completed;
 

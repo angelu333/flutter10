@@ -6,9 +6,9 @@ part 'task_model.g.dart';
 @freezed
 class TaskModel with _$TaskModel {
   const factory TaskModel({
-    int? id,
     required String title,
-    @JsonKey(name: 'body') required String description,
+    required String description,
+    int? id,
     @Default(false) bool completed,
   }) = _TaskModel;
 

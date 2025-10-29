@@ -8,16 +8,16 @@ part of 'task_model.dart';
 
 _$TaskModelImpl _$$TaskModelImplFromJson(Map<String, dynamic> json) =>
     _$TaskModelImpl(
-      id: (json['id'] as num?)?.toInt(),
       title: json['title'] as String,
-      description: json['body'] as String,
+      description: json['description'] as String,
+      id: (json['id'] as num?)?.toInt(),
       completed: json['completed'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$TaskModelImplToJson(_$TaskModelImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
       'title': instance.title,
-      'body': instance.description,
+      'description': instance.description,
+      'id': instance.id,
       'completed': instance.completed,
     };

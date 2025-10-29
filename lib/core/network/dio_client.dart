@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'network_exceptions.dart';
+import 'package:smart_task_manager/core/network/network_exceptions.dart';
 
 class DioClient {
   late final Dio _dio;
@@ -40,9 +40,9 @@ class DioClient {
   }
 
   // GET request
-  Future<Response> get(String path, {Map<String, dynamic>? queryParams}) async {
+  Future<Response<dynamic>> get(String path, {Map<String, dynamic>? queryParams}) async {
     try {
-      final response = await _dio.get(path, queryParameters: queryParams);
+      final response = await _dio.get<dynamic>(path, queryParameters: queryParams);
       return response;
     } on DioException catch (e) {
       throw NetworkException.fromDioError(e);
@@ -50,12 +50,12 @@ class DioClient {
   }
 
   // POST request
-  Future<Response> post(
+  Future<Response<dynamic>> post(
     String path, {
     required Map<String, dynamic> data,
   }) async {
     try {
-      final response = await _dio.post(path, data: data);
+      final response = await _dio.post<dynamic>(path, data: data);
       return response;
     } on DioException catch (e) {
       throw NetworkException.fromDioError(e);

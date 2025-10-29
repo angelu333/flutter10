@@ -1,15 +1,15 @@
 class Task {
+  Task({
+    required this.title,
+    required this.description,
+    this.id,
+    this.completed = false,
+  });
+
   final int? id;
   final String title;
   final String description;
   final bool completed;
-
-  Task({
-    this.id,
-    required this.title,
-    required this.description,
-    this.completed = false,
-  });
 
   Task copyWith({
     int? id,

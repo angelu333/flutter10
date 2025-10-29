@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smart_task_manager/features/tasks/presentation/pages/create_task_page.dart';
-import 'package:smart_task_manager/features/tasks/presentation/pages/edit_task_page.dart'; // Import EditTaskPage
+import 'package:smart_task_manager/features/tasks/presentation/pages/edit_task_page.dart';
 import 'package:smart_task_manager/features/tasks/presentation/providers/tasks_provider.dart';
-import 'package:smart_task_manager/features/tasks/domain/entities/task.dart';
 
 final searchQueryProvider = StateProvider<String>((ref) => '');
 
@@ -40,7 +39,7 @@ class _TasksOverviewPageState extends ConsumerState<TasksOverviewPage> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(kToolbarHeight),
           child: Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(8),
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
@@ -50,7 +49,7 @@ class _TasksOverviewPageState extends ConsumerState<TasksOverviewPage> {
                   borderSide: BorderSide.none,
                 ),
                 filled: true,
-                fillColor: Theme.of(context).colorScheme.surfaceVariant,
+                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: searchQuery.isNotEmpty
                     ? IconButton(
@@ -107,13 +106,13 @@ class _TasksOverviewPageState extends ConsumerState<TasksOverviewPage> {
                         .deleteTask(task.id!); // Delete task
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('Task \'\'${task.title}\'\' dismissed'),
+                        content: Text('Task "${task.title}" dismissed'),
                       ),
                     );
                   }
                 },
                 child: Card(
-                  margin: const EdgeInsets.all(8.0),
+                  margin: const EdgeInsets.all(8),
                   child: ListTile(
                     title: Text(task.title),
                     subtitle: Text(task.description),
@@ -144,7 +143,7 @@ class _TasksOverviewPageState extends ConsumerState<TasksOverviewPage> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      'Task \'\'${task.title}\'\' deleted',
+                                      'Task "${task.title}" deleted',
                                     ),
                                   ),
                                 );
@@ -156,12 +155,12 @@ class _TasksOverviewPageState extends ConsumerState<TasksOverviewPage> {
                     trailing: IconButton(
                       icon: const Icon(Icons.edit),
                       onPressed: () async {
-                        await Navigator.push(
+                        await Navigator.push<void>(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) => EditTaskPage(
                               task: task,
-                            ), // Pass the task to EditTaskPage
+                            ),
                           ),
                         );
                       },
@@ -177,9 +176,9 @@ class _TasksOverviewPageState extends ConsumerState<TasksOverviewPage> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
-          await Navigator.push(
+          await Navigator.push<void>(
             context,
-            MaterialPageRoute(builder: (context) => const CreateTaskPage()),
+            MaterialPageRoute<void>(builder: (context) => const CreateTaskPage()),
           );
           ref.invalidate(tasksProvider);
         },

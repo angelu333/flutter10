@@ -1,13 +1,13 @@
-import 'package:flutter/foundation.dart'; // Import for debugPrint
-import '../../domain/entities/task.dart';
-import '../../domain/repositories/tasks_repository.dart';
-import '../datasources/tasks_local_datasource.dart'; // Changed from remote
-import '../models/task_model.dart';
+import 'package:flutter/foundation.dart';
+import 'package:smart_task_manager/features/tasks/data/datasources/tasks_local_datasource.dart';
+import 'package:smart_task_manager/features/tasks/data/models/task_model.dart';
+import 'package:smart_task_manager/features/tasks/domain/entities/task.dart';
+import 'package:smart_task_manager/features/tasks/domain/repositories/tasks_repository.dart';
 
 class TasksRepositoryImpl implements TasksRepository {
-  final TasksLocalDataSource _localDataSource; // Changed from remote
+  TasksRepositoryImpl(this._localDataSource);
 
-  TasksRepositoryImpl(this._localDataSource); // Changed from remote
+  final TasksLocalDataSource _localDataSource;
 
   @override
   Future<Task> createTask(Task task) async {

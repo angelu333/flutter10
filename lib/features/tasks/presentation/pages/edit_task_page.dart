@@ -4,9 +4,9 @@ import 'package:smart_task_manager/features/tasks/domain/entities/task.dart';
 import 'package:smart_task_manager/features/tasks/presentation/providers/tasks_provider.dart';
 
 class EditTaskPage extends ConsumerStatefulWidget {
-  final Task task;
+  const EditTaskPage({required this.task, super.key});
 
-  const EditTaskPage({super.key, required this.task});
+  final Task task;
 
   @override
   ConsumerState<EditTaskPage> createState() => _EditTaskPageState();
@@ -59,7 +59,7 @@ class _EditTaskPageState extends ConsumerState<EditTaskPage> {
         );
         Navigator.pop(context);
       }
-    } catch (e) {
+    } on Exception catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -83,7 +83,7 @@ class _EditTaskPageState extends ConsumerState<EditTaskPage> {
         elevation: 0,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(24),
         child: Form(
           key: _formKey,
           child: SingleChildScrollView(
@@ -97,14 +97,13 @@ class _EditTaskPageState extends ConsumerState<EditTaskPage> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
                     ],
                   ),
                   child: TextFormField(
-                    // Corrected line
                     controller: _titleController,
                     decoration: const InputDecoration(
                       labelText: 'Task Title',
@@ -132,7 +131,7 @@ class _EditTaskPageState extends ConsumerState<EditTaskPage> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),

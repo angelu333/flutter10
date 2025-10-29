@@ -1,8 +1,6 @@
 import 'package:dio/dio.dart';
 
 class NetworkException implements Exception {
-  final String message;
-
   NetworkException(this.message);
 
   factory NetworkException.fromDioError(DioException dioError) {
@@ -27,7 +25,10 @@ class NetworkException implements Exception {
           'No internet connection. Please connect and try again.',
         );
 
-      default:
+      case DioExceptionType.badCertificate:
+        return NetworkException('Certificate error occurred');
+
+      case DioExceptionType.unknown:
         return NetworkException('Unexpected error occurred');
     }
   }
@@ -46,6 +47,8 @@ class NetworkException implements Exception {
         return NetworkException('Error: HTTP $statusCode');
     }
   }
+
+  final String message;
 
   @override
   String toString() => message;

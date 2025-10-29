@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/tasks_provider.dart';
-import '../../../../core/network/network_exceptions.dart';
+import 'package:smart_task_manager/core/network/network_exceptions.dart';
+import 'package:smart_task_manager/features/tasks/presentation/providers/tasks_provider.dart';
 
 class CreateTaskPage extends ConsumerStatefulWidget {
   const CreateTaskPage({super.key});
@@ -54,7 +54,7 @@ class _CreateTaskPageState extends ConsumerState<CreateTaskPage> {
           ),
         );
       }
-    } catch (e, s) {
+    } on Exception catch (e, s) {
       // Log any other unexpected errors
       debugPrint('Unhandled error during task creation: $e\n$s');
       if (mounted) {
@@ -80,7 +80,7 @@ class _CreateTaskPageState extends ConsumerState<CreateTaskPage> {
         elevation: 0,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(24),
         child: Form(
           key: _formKey,
           child: SingleChildScrollView(
@@ -94,7 +94,7 @@ class _CreateTaskPageState extends ConsumerState<CreateTaskPage> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -128,7 +128,7 @@ class _CreateTaskPageState extends ConsumerState<CreateTaskPage> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
